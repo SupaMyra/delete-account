@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Your Account — Supaverse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --surface: #141414;
+      --border: #1e1e1e;
+      --orange: #ff8c00;
+      --orange-dim: rgba(255, 140, 0, 0.08);
+      --red: #c0392b;
+      --red-dim: rgba(192, 57, 43, 0.08);
+      --red-border: rgba(192, 57, 43, 0.3);
+      --blue: #1a3a6e;
+      --text: #e8e8e8;
+      --muted: #666;
+      --mono: 'Space Mono', monospace;
+      --sans: 'Sora', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.8;
+      font-size: 15px;
+      min-height: 100vh;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      position: sticky;
+      top: 0;
+      background: rgba(13,13,13,0.92);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--orange);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red);
+      border: 1px solid var(--red-border);
+      padding: 4px 10px;
+    }
+
+    .hero {
+      padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 5vw, 4rem) clamp(2rem, 5vw, 3rem);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(192,57,43,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-family: var(--mono);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: #888;
+      max-width: 560px;
+      font-size: 14px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 5vw, 4rem);
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    /* IN-APP METHOD — PRIMARY */
+    .method-primary {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .method-header {
+      padding: 1.2rem 1.8rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .method-title {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border: 1px solid;
+    }
+
+    .tag-recommended {
+      color: var(--orange);
+      border-color: rgba(255,140,0,0.3);
+    }
+
+    .method-body {
+      padding: 1.8rem;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .step {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step:last-child { border-bottom: none; }
+
+    .step-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--orange);
+      flex-shrink: 0;
+      margin-top: 2px;
+      width: 24px;
+    }
+
+    .step-text {
+      font-size: 14px;
+      color: #aaa;
+      line-height: 1.6;
+    }
+
+    .step-text strong { color: var(--text); font-weight: 600; }
+
+    /* EMAIL METHOD */
+    .method-secondary {
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .method-secondary .method-header {
+      background: transparent;
+    }
+
+    .email-block {
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .email-block p { font-size: 14px; color: #888; }
+
+    .email-template {
+      background: #0a0a0a;
+      border: 1px solid var(--border);
+      padding: 1.4rem 1.6rem;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #aaa;
+      line-height: 1.8;
+    }
+
+    .email-template .label {
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.8rem;
+    }
+
+    .email-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--orange);
+      font-family: var(--mono);
+      font-size: 13px;
+      text-decoration: none;
+      border: 1px solid rgba(255,140,0,0.25);
+      padding: 0.7rem 1.2rem;
+      transition: background 0.2s;
+    }
+
+    .email-link:hover { background: var(--orange-dim); }
+
+    /* DATA TABLE */
+    .data-section {
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .data-header {
+      padding: 1.2rem 1.8rem;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    thead tr {
+      background: #0a0a0a;
+    }
+
+    th {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: left;
+      padding: 0.9rem 1.8rem;
+      font-weight: 400;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 1rem 1.8rem;
+      color: #aaa;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .status-deleted {
+      color: #e74c3c;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .status-kept {
+      color: var(--orange);
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .status-anon {
+      color: #888;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    /* NOTICE */
+    .notice {
+      background: var(--red-dim);
+      border-left: 2px solid var(--red);
+      padding: 1.2rem 1.6rem;
+      font-size: 13px;
+      color: #999;
+      line-height: 1.7;
+    }
+
+    .notice strong { color: #ddd; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.8rem clamp(1.5rem, 5vw, 4rem);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer p {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    footer a:hover { color: var(--orange); }
+
+    @media (max-width: 600px) {
+      th, td { padding: 0.8rem 1rem; }
+      .method-body, .email-block { padding: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="#">⬡ Supaverse</a>
+    <div class="badge">Account Deletion</div>
+  </header>
+
+  <div class="hero">
+    <p class="hero-label">Your Rights</p>
+    <h1>Delete Your Account</h1>
+    <p>You may request the deletion of your Supaverse account and personal data at any time using the methods below. Deletion is processed within 30 days.</p>
+  </div>
+
+  <div class="container">
+
+    <!-- METHOD 1: IN-APP -->
+    <div class="method-primary">
+      <div class="method-header">
+        <span class="method-title">Method 1 — In-App Deletion</span>
+        <span class="tag tag-recommended">Recommended</span>
+      </div>
+      <div class="method-body">
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">01</span>
+            <span class="step-text">Open the <strong>Supaverse</strong> app and sign in to your account.</span>
+          </div>
+          <div class="step">
+            <span class="step-num">02</span>
+            <span class="step-text">Tap the <strong>Profile</strong> tab in the bottom navigation bar.</span>
+          </div>
+          <div class="step">
+            <span class="step-num">03</span>
+            <span class="step-text">Scroll to the <strong>Account</strong> section and tap <strong>Delete account</strong>.</span>
+          </div>
+          <div class="step">
+            <span class="step-num">04</span>
+            <span class="step-text">Confirm the deletion. Your account and personal data will be removed within <strong>30 days</strong>.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- METHOD 2: EMAIL -->
+    <div class="method-secondary">
+      <div class="method-header">
+        <span class="method-title">Method 2 — Email Request</span>
+        <span class="tag" style="color:var(--muted); border-color: var(--border);">If you can't access the app</span>
+      </div>
+      <div class="email-block">
+        <p>Send a deletion request from the email address linked to your Supaverse account. We will process your request within 30 days and confirm by reply.</p>
+        <div class="email-template">
+          <span class="label">Sample request</span>
+          To: support@supaverse.net<br />
+          Subject: Account Deletion Request<br /><br />
+          Hello,<br />
+          I would like to permanently delete my Supaverse account<br />
+          and all associated personal data.<br /><br />
+          Registered email: [your email]<br />
+          First name: [your first name]
+        </div>
+        <a class="email-link" href="mailto:support@supaverse.net?subject=Account%20Deletion%20Request&body=Hello%2C%0A%0AI%20would%20like%20to%20permanently%20delete%20my%20Supaverse%20account%20and%20all%20associated%20personal%20data.%0A%0ARegistered%20email%3A%20%0AFirst%20name%3A%20">
+          ✉ Open in Mail
+        </a>
+      </div>
+    </div>
+
+    <!-- DATA TABLE -->
+    <div class="data-section">
+      <div class="data-header">What happens to your data</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Data type</th>
+            <th>On deletion</th>
+            <th>Retention</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Name, phone number, email</td>
+            <td><span class="status-deleted">● Permanently deleted</span></td>
+            <td>Within 30 days</td>
+          </tr>
+          <tr>
+            <td>Device token &amp; push data</td>
+            <td><span class="status-deleted">● Permanently deleted</span></td>
+            <td>Within 30 days</td>
+          </tr>
+          <tr>
+            <td>Support messages</td>
+            <td><span class="status-deleted">● Permanently deleted</span></td>
+            <td>Within 30 days</td>
+          </tr>
+          <tr>
+            <td>$SUPA transaction ledger</td>
+            <td><span class="status-anon">◌ Anonymised</span></td>
+            <td>Retained indefinitely — financial integrity</td>
+          </tr>
+          <tr>
+            <td>Delivery &amp; order history</td>
+            <td><span class="status-anon">◌ Anonymised</span></td>
+            <td>Retained indefinitely — protocol integrity</td>
+          </tr>
+          <tr>
+            <td>Invite chain record</td>
+            <td><span class="status-anon">◌ Anonymised</span></td>
+            <td>Retained indefinitely — trust layer</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- NOTICE -->
+    <div class="notice">
+      <strong>Note on anonymised records.</strong> Certain records — transaction ledger entries, delivery history, and invite chain data — form the integrity layer of the Supaverse protocol. They cannot be deleted but are fully anonymised on account deletion: your name and contact details are removed and cannot be re-linked to you.
+    </div>
+
+  </div>
+
+  <footer>
+    <p>© 2025 Supaverse Protocol · Monastir, Tunisia</p>
+    <p><a href="privacy-policy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="mailto:support@supaverse.net">support@supaverse.net</a></p>
+  </footer>
+
+</body>
+</html>
